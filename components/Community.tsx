@@ -28,12 +28,12 @@ export default function Community() {
           <li key={item.event}>
             <Reveal delay={index * 0.06} className="h-full">
               <article className="flex h-full flex-col rounded-3xl border border-card-line bg-white p-5 sm:p-7">
-                <div className="flex items-baseline justify-between gap-4">
-                  <p className="label-mono text-ink/40">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                  <p className="label-mono min-w-0 text-ink/40">
                     {item.place}
                     {item.year ? ` · ${item.year}` : ""}
                   </p>
-                  <p className="label-mono rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-accent-text">
+                  <p className="label-mono ml-auto shrink-0 whitespace-nowrap rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-accent-text">
                     {item.result}
                   </p>
                 </div>

@@ -1,21 +1,26 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
-  y?: number;
+  /** Crisp card entrance: subtle scale + slide (staggered card grids). */
+  card?: boolean;
 };
 
 /**
- * Subtle editorial scroll reveal. Respects `prefers-reduced-motion`
- * by rendering static content when the user asked for less motion.
+ * Smooth editorial scroll-up reveal: sections rise 32px into view over 0.6s.
+ * With `card`, cards instead enter with a crisp `scale: 0.98` + `y: 28px`
+ * (pair with `delay: index * 0.08` for staggered grids).
+ * Respects `prefers-reduced-motion` by rendering static content when the
+ * user asked for less motion.
  */
-export default function Reveal({ children, className, delay = 0, y = 20 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
+export default function Reveal({ children, className, delay = 0, card = false }: RevealProps) {
+  const reduceMotion = usePrefersReducedMotion();
 
   if (reduceMotion) {
     return <div className={className}>{children}</div>;
@@ -24,10 +29,10 @@ export default function Reveal({ children, className, delay = 0, y = 20 }: Revea
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={card ? { opacity: 0, y: 28, scale: 0.98 } : { opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

@@ -30,23 +30,29 @@ export default function SelectedWork() {
       <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 lg:grid-cols-2">
         {projects.map((project, index) => (
           <li key={project.slug}>
-            <Reveal delay={(index % 2) * 0.06} className="h-full">
-              <Link
-                href={`/works/${project.slug}`}
-                className="group flex h-full flex-col rounded-3xl border border-card-line bg-white p-5 transition duration-200 hover:border-ink/25 sm:p-7"
+            <Reveal delay={index * 0.08} card className="h-full">
+              <article
+                data-cursor="VIEW ↗"
+                className="group relative flex h-full flex-col rounded-3xl border border-card-line bg-white p-5 transition duration-200 hover:border-ink/25 sm:p-7"
               >
                 <span className="flex items-baseline justify-between gap-4">
                   <span className="label-mono text-ink/40">{project.focus}</span>
                   <span className="label-mono text-accent">{pad(index + 1)}</span>
                 </span>
 
-                <span className="mt-6 block text-2xl font-semibold tracking-tight transition-transform duration-200 group-hover:-translate-y-0.5 sm:text-3xl">
-                  {project.title}
-                </span>
+                <h3 className="mt-6 text-2xl font-semibold tracking-tight transition-transform duration-200 group-hover:-translate-y-0.5 sm:text-3xl">
+                  <Link
+                    href={`/works/${project.slug}`}
+                    data-card-link
+                    className="after:absolute after:inset-0 after:content-['']"
+                  >
+                    {project.title}
+                  </Link>
+                </h3>
 
-                <span className="mt-3 block text-sm leading-relaxed text-muted sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
                   {project.summary}
-                </span>
+                </p>
 
                 <span className="mt-6 block border-t border-line pt-5">
                   <span className="flex flex-wrap gap-2">
@@ -61,13 +67,34 @@ export default function SelectedWork() {
                   </span>
                 </span>
 
-                <span className="mt-6 flex items-center justify-between gap-4">
+                {/* Verified external links from the resume PDF — above the stretched card link */}
+                {project.links?.length ? (
+                  <span className="relative z-10 mt-5 flex flex-wrap gap-2">
+                    {project.links.map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="group/link inline-flex items-center gap-1.5 rounded-full border border-line bg-cream px-3 py-1.5 font-mono text-[11px] text-muted transition hover:border-[#D97706] hover:text-ink"
+                      >
+                        {item.label}
+                        <ArrowUpRight
+                          className="h-3 w-3 text-accent transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ))}
+                  </span>
+                ) : null}
+
+                <span className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-5 sm:mt-6">
                   <span className="label-mono text-ink/45">{project.scope}</span>
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-white transition duration-200 group-hover:bg-accent group-hover:text-ink group-hover:rotate-45">
                     <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </span>
-              </Link>
+              </article>
             </Reveal>
           </li>
         ))}

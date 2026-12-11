@@ -3,17 +3,19 @@
 import Image from "next/image";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { ArrowDownToLine, ArrowRight, ArrowUpRight } from "lucide-react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 import { heroNav, heroVersion, ossCard, pillars, pitch, profile, proofCards } from "@/data/portfolio";
 
 /** Cursor-follow spring shared by every parallax layer. */
 const SPRING = { stiffness: 120, damping: 20 } as const;
+
+/** Curtain recede values owned by `HeroCurtain` (scroll progress of the sheet). */
+type HeroRecede = {
+  scale: MotionValue<number>;
+  opacity: MotionValue<number>;
+  y: MotionValue<number>;
+};
 
 /**
  * Multi-layer 3D mouse parallax. Pointer position is normalised to
@@ -22,8 +24,8 @@ const SPRING = { stiffness: 120, damping: 20 } as const;
  *  - layer 1 display name  ±10px / ±6px   → ×20 / ×12
  *  - layer 2 portrait      ±24px / ±12px  → ×48 / ×24
  */
-export default function Hero() {
-  const reduceMotion = useReducedMotion();
+export default function Hero({ recede }: { recede?: HeroRecede }) {
+  const reduceMotion = usePrefersReducedMotion();
   const finePointer = useRef(false);
 
   useEffect(() => {
@@ -42,6 +44,9 @@ export default function Hero() {
   const portraitX = useTransform(smoothX, (v) => v * 48);
   const portraitY = useTransform(smoothY, (v) => v * 24);
 
+  /** Parallax (and its style transforms) stay off under reduced motion. */
+  const enableParallax = !reduceMotion;
+
   function handleMouseMove(event: MouseEvent<HTMLElement>) {
     if (reduceMotion || !finePointer.current) return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -55,21 +60,24 @@ export default function Hero() {
   }
 
   return (
-    <header className="w-full px-3 py-3 sm:px-4 sm:py-4">
+    <motion.header
+      style={recede}
+      className="w-full px-3 py-3 sm:px-4 sm:py-4 lg:sticky lg:top-0 lg:z-0"
+    >
       <div className="grid min-h-[calc(100svh-2rem)] grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_400px]">
         {/* ── Left hero card ─────────────────────────────────────────── */}
         <section
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="hero-gradient relative flex min-h-[78svh] flex-col overflow-hidden rounded-3xl"
+          className="hero-gradient relative flex min-h-[560px] flex-col overflow-hidden rounded-3xl sm:min-h-[620px]"
         >
           {/* Layer 0 — ambient amber glow behind the portrait's left side */}
           <motion.div
             aria-hidden="true"
-            style={{ x: glowX, y: glowY }}
+            style={enableParallax ? { x: glowX, y: glowY } : undefined}
             className="pointer-events-none absolute inset-0 z-0"
           >
-            <div className="hero-glow absolute left-[4%] top-[16%] h-[76%] w-[72%]" />
+            <div className="hero-glow absolute left-[40%] top-[54%] h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2" />
           </motion.div>
 
           {/* Faint architectural dot grid */}
@@ -94,8 +102,11 @@ export default function Hero() {
           </div>
 
           {/* Layer 1 — giant display name, z-10, behind the portrait */}
-          <div className="relative flex flex-1 items-start justify-center px-4 pt-5 sm:pt-7">
-            <motion.div style={{ x: nameX, y: nameY }} className="relative z-10 w-full">
+          <div className="relative flex flex-1 items-start justify-center px-4 pt-10 sm:pt-7">
+            <motion.div
+              style={enableParallax ? { x: nameX, y: nameY } : undefined}
+              className="relative z-10 w-full"
+            >
               <h1 className="select-none text-center font-display text-[21vw] uppercase leading-[0.82] tracking-[0.04em] text-bone lg:text-[14.5vw] xl:text-[13.5vw]">
                 {profile.heroName}
               </h1>
@@ -104,22 +115,38 @@ export default function Hero() {
 
           {/* Layer 2 — foreground portrait, z-20, anchored past the bottom edge */}
           <motion.div
-            style={{ x: portraitX, y: portraitY }}
+            style={enableParallax ? { x: portraitX, y: portraitY } : undefined}
             className="pointer-events-none absolute inset-0 z-20"
           >
-            <Image
-              src={profile.avatar}
-              alt={`${profile.name}, ${profile.role}`}
-              width={864}
-              height={1152}
-              priority
-              className="absolute bottom-[-0.75rem] left-1/2 h-[72%] w-auto max-w-[92%] -translate-x-1/2 scale-[1.03] object-contain object-bottom drop-shadow-2xl sm:h-[77%] lg:h-[80%]"
-            />
+            {/* Ambient idle float — the portrait breathes even with a still
+                cursor (or on touch), rising 8px with a barely-there sway. */}
+            <motion.div
+              animate={
+                reduceMotion ? undefined : { y: [0, -8, 0], rotate: [0, 0.5, 0, -0.5, 0] }
+              }
+              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={profile.avatar}
+                alt={`${profile.name}, ${profile.role}`}
+                width={864}
+                height={1152}
+                priority
+                className="absolute -bottom-4 left-1/2 h-[76%] w-auto max-w-[92%] -translate-x-1/2 scale-[1.04] object-contain object-bottom drop-shadow-2xl sm:-bottom-5 sm:h-[77%] lg:h-[80%]"
+              />
+            </motion.div>
           </motion.div>
+
+          {/* Bottom scrim — keeps the role line & actions crisp over the jacket */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-40 bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/55 to-transparent lg:h-32 lg:opacity-75"
+          />
 
           {/* Bottom-left actions — z-30, above the art */}
           <div className="relative z-30 mt-auto flex flex-col gap-4 p-4 sm:p-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-bone/80 sm:text-xs">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-bone/80 sm:text-xs sm:tracking-[0.18em]">
               {profile.roleLine}
             </p>
             <div className="flex flex-wrap items-center gap-4 sm:gap-5">
@@ -144,22 +171,25 @@ export default function Hero() {
 
         {/* ── Right bento sidebar ────────────────────────────────────── */}
         <aside className="flex flex-col gap-2.5 rounded-3xl border border-line bg-bento p-4">
-          {/* Card 1 — numbered nav + version pill */}
-          <nav aria-label="Primary" className="rounded-2xl border border-card-line bg-white px-4 py-3">
-            <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          {/* Card 1 — numbered nav + version pill (single line on 360–430px) */}
+          <nav
+            aria-label="Primary"
+            className="rounded-2xl border border-card-line bg-white px-3 py-3 sm:px-4"
+          >
+            <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:gap-x-4">
               {heroNav.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="label-mono text-muted transition hover:text-accent-text"
+                    className="label-mono inline-block whitespace-nowrap py-1 text-[10px] tracking-[0.06em] text-muted transition hover:text-accent-text sm:text-[11px] sm:tracking-[0.18em]"
                   >
                     <span className="text-accent">{link.index}</span>
-                    <span className="mx-1.5">/</span>
+                    <span className="mx-1">/</span>
                     {link.label}
                   </a>
                 </li>
               ))}
-              <li className="ml-auto">
+              <li className="ml-auto hidden min-[390px]:block">
                 <span className="label-mono rounded-full border border-line bg-surface px-2.5 py-1 text-ink/45">
                   {heroVersion}
                 </span>
@@ -306,6 +336,6 @@ export default function Hero() {
           </div>
         </aside>
       </div>
-    </header>
+    </motion.header>
   );
 }

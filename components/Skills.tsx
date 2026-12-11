@@ -26,7 +26,7 @@ export default function Skills() {
       <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {skills.groups.map((group, index) => (
           <li key={group.title}>
-            <Reveal delay={(index % 4) * 0.05}>
+            <Reveal delay={index * 0.08} card>
               <article className="h-full rounded-3xl border border-card-line bg-white p-5">
                 <h3 className="label-mono text-accent">{group.title}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">

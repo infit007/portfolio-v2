@@ -42,8 +42,11 @@ export default function OpenSource() {
       <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-2 xl:grid-cols-3">
         {openSource.map((entry, index) => (
           <li key={entry.title} className={index === 2 ? "md:col-span-2 xl:col-span-1" : undefined}>
-            <Reveal delay={(index % 3) * 0.06} className="h-full">
-              <article className="flex h-full flex-col rounded-3xl border border-card-line bg-white p-5 sm:p-6">
+            <Reveal delay={index * 0.08} card className="h-full">
+              <article
+                data-cursor="PR ↗"
+                className="flex h-full flex-col rounded-3xl border border-card-line bg-white p-5 sm:p-6"
+              >
                 {/* Header: repo + badge + exact status chip */}
                 <header className="flex flex-wrap items-center justify-between gap-2">
                   <p className="label-mono text-ink/40">{entry.repo}</p>
@@ -125,6 +128,17 @@ export default function OpenSource() {
                     Repository
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
+                  {entry.websiteHref ? (
+                    <a
+                      href={entry.websiteHref}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="label-mono inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-muted transition hover:border-[#D97706] hover:text-ink"
+                    >
+                      Website
+                      <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </div>
               </article>
             </Reveal>

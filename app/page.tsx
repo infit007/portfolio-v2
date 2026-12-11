@@ -1,4 +1,4 @@
-import Hero from "@/components/Hero";
+import HeroCurtain from "@/components/HeroCurtain";
 import About from "@/components/About";
 import SelectedWork from "@/components/SelectedWork";
 import OpenSource from "@/components/OpenSource";
@@ -12,8 +12,7 @@ import ContactCta from "@/components/ContactCta";
 
 export default function Home() {
   return (
-    <main id="top">
-      <Hero />
+    <HeroCurtain>
       <About />
       <SelectedWork />
       <OpenSource />
@@ -24,6 +23,6 @@ export default function Home() {
       <Education />
       <Community />
       <ContactCta />
-    </main>
+    </HeroCurtain>
   );
 }

@@ -124,6 +124,30 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
         </div>
       </Reveal>
 
+      {/* Verified external links — `/URI` annotations extracted from the resume PDF */}
+      {project.links?.length ? (
+        <Reveal delay={0.06}>
+          <ul className="mt-6 flex flex-wrap gap-2.5">
+            {project.links.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:border-[#D97706]"
+                >
+                  {item.label}
+                  <ArrowUpRight
+                    className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ) : null}
+
       {/* Body */}
       <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">

@@ -23,6 +23,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Zero horizontal overflow — nothing may scroll the page sideways. */
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -37,6 +39,17 @@
       animation-duration: 0.001ms !important;
       transition-duration: 0.001ms !important;
     }
+  }
+
+  /* Lenis drives the scroll itself — native smooth scrolling would fight it. */
+  html.has-lenis {
+    scroll-behavior: auto;
+  }
+
+  /* Hide the native pointer only while the custom cursor is mounted (fine pointers). */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
   }
 
   body {
@@ -66,9 +79,16 @@
   }
 
   /* Ambient amber glow sitting behind the LEFT side of the portrait,
-     echoing the golden rim light on the hair and leather jacket. */
+     echoing the golden rim light on the hair and leather jacket.
+     Fades to fully transparent by 62% of the radius so the square
+     container itself is never visible (no rectangular edge). */
   .hero-glow {
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 68%);
+    background: radial-gradient(
+      circle,
+      rgba(245, 158, 11, 0.28) 0%,
+      rgba(245, 158, 11, 0.08) 35%,
+      transparent 62%
+    );
   }
 
   /* Faint 24px architectural dot grid over the obsidian card */

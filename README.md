@@ -27,7 +27,7 @@ Project memory and rules: [`context.md`](./context.md) · [`AGENTS.md`](./AGENTS
 
 ## Assets to add
 
-- `public/resume.pdf` — linked from the hero "Download CV" button (add the file, or the link 404s)
+- `public/Jayesh Suntha.pdf` — linked from the hero "Download CV" button (already in place)
 - `public/hero-portrait.png` — already in place (864×1152 transparent cutout)
 
 ## Deploy

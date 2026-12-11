@@ -43,6 +43,19 @@ export const heroNav = [
 
 export const heroVersion = "V2.0";
 
+/** Sections observed by the floating scroll indicator (index = editorial numbering). */
+export const sectionNav = [
+  { id: "about", index: "01", label: "About" },
+  { id: "work", index: "02", label: "Featured projects" },
+  { id: "opensource", index: "03", label: "Open source" },
+  { id: "ai", index: "04", label: "AI engineering" },
+  { id: "skills", index: "05", label: "Technical skills" },
+  { id: "experience", index: "06", label: "Experience" },
+  { id: "certifications", index: "07", label: "Certifications" },
+  { id: "education", index: "08", label: "Education" },
+  { id: "community", index: "09", label: "Hackathons & community" },
+] as const;
+
 /** White pitch card — highlighted spans render in amber with a hand-drawn underline. */
 export const pitch = {
   lead: "Hi, I'm Jayesh. I build ",
@@ -129,6 +142,8 @@ export type Project = {
   outcome: string;
   link?: string;
   linkLabel?: string;
+  /** Verified external links — `/URI` annotations extracted verbatim from the resume PDF. */
+  links?: readonly { label: string; href: string }[];
 };
 
 export const projects: readonly Project[] = [
@@ -147,8 +162,13 @@ export const projects: readonly Project[] = [
       "I built a React front end over a Node.js API with PostgreSQL as the source of truth. Socket.io pushes location and status changes to every connected dispatcher, Mapbox renders the live GPS feed, and Supabase backs the managed data layer. The whole client ships as an offline-first PWA, so reads and queued writes survive dead zones and sync when the connection returns.",
     outcome:
       "Dispatchers get a single shared map that updates as the fleet moves, and the app degrades gracefully instead of failing — the PWA stays usable through network drops rather than blanking out.",
-    link: "https://github.com/infit007",
+    link: "https://github.com/infit007/transport-display",
     linkLabel: "View on GitHub",
+    links: [
+      { label: "Code", href: "https://github.com/infit007/transport-display" },
+      { label: "Dashboard", href: "https://transport-display.vercel.app/" },
+      { label: "TV Display", href: "https://transport-display-q1oq.vercel.app/" },
+    ],
   },
   {
     slug: "military-canteen-slot-booking",
@@ -165,6 +185,10 @@ export const projects: readonly Project[] = [
       "I built it with React on the front end and an Express API over PostgreSQL through Prisma. Bookings are created against time slots and confirmed with a QR code that staff scan at the counter. Role-based access control gives users, canteen staff and administrators each their own permissions, and approval flows carry the requests that need a human sign-off.",
     outcome:
       "A slot means something: every reservation carries a scannable QR code, access is enforced by role instead of by convention, and requests that need approval move through a defined path rather than an inbox.",
+    links: [
+      { label: "Code", href: "https://github.com/infit007/slot-booking" },
+      { label: "Live", href: "https://slot-booking-lime.vercel.app/" },
+    ],
   },
 ];
 
@@ -195,6 +219,8 @@ export type OssProject = {
   issueLabel: string;
   issueHref: string;
   repoHref: string;
+  /** Optional live-site link (`/URI` extracted verbatim from the resume PDF). */
+  websiteHref?: string;
 };
 
 /** Primary GitHub profile link (section header + FleetSignage). */
@@ -242,6 +268,7 @@ export const openSource: readonly OssProject[] = [
     issueLabel: "Issue #1107",
     issueHref: "https://github.com/TeamShiksha/openlogo/issues/1107",
     repoHref: "https://github.com/TeamShiksha/openlogo",
+    websiteHref: "https://www.openlogo.fyi/",
   },
   {
     repo: "TeamShiksha/openlogo",
@@ -313,7 +340,7 @@ export const skills = {
     },
     {
       title: "AI",
-      items: ["Claude", "LLM-powered features", "Agentic workflows", "AI-assisted development"],
+      items: ["OpenCode","Claude", "LLM-powered features", "Agentic workflows", "AI-assisted development"],
     },
     {
       title: "Mapping & realtime",
@@ -325,32 +352,75 @@ export const skills = {
     },
     {
       title: "Cloud",
-      items: ["Google Cloud"],
+      items: ["AWS","Google Cloud"],
     },
   ],
 } as const;
 
 /* ── Experience (#experience) ────────────────────────────────────── */
 
-export type ExperienceEntry = {
-  period: string;
-  org: string;
-  location: string;
-  detail?: string;
+/** Verified credential with its `/URI` link extracted verbatim from `public/Jayesh Suntha.pdf`. */
+export type ExperienceCredential = {
+  label: string;
+  href: string;
 };
 
+export type ExperienceEntry = {
+  period: string;
+  role: string;
+  org: string;
+  location: string;
+  /** Verified credentials from signed letters / certificates (linked to the PDF's URI annotations). */
+  credentials: readonly ExperienceCredential[];
+  highlights: readonly string[];
+  tags: readonly string[];
+};
+
+/**
+ * Verified against the owner's resume and signed official letters
+ * (Experience Cum Relieving Letter: 01 Aug 2025 – 07 Feb 2026;
+ * Army Regt. Certificate of Appreciation, 01 Oct 2025).
+ */
 export const experience: readonly ExperienceEntry[] = [
   {
     period: "Feb 2026 — Nov 2026",
-    org: "LTIMindtree",
+    role: "Software Engineer",
+    org: "LTM (LTIMindtree)",
     location: "Bengaluru, India",
+    credentials: [
+      {
+        label: "Certificate of Completion · Orchard – MERN (Shoshin School, FY 2026–27)",
+        href: "https://drive.google.com/file/d/13Wa6RMG6bBWIwCFS7bMLeS8PJV0l1OZu/view?usp=sharing",
+      },
+    ],
+    highlights: [
+      "Developed and maintained enterprise web applications for a global client using React.js, Node.js, Express.js, PostgreSQL, and REST APIs in an Agile Scrum team (Jira).",
+      "Implemented REST APIs, optimized SQL queries, delivered frontend features, and resolved production issues through debugging and root cause analysis.",
+      "Wrote unit tests and bug fixes, collaborating with senior engineers and QA using Git-based workflows.",
+    ],
+    tags: ["React.js", "Node.js", "Express.js", "PostgreSQL", "REST APIs", "Jira", "Git"],
   },
   {
-    period: "Jul 2025 — Feb 2026",
-    org: "Slog Solutions",
+    period: "Aug 2025 — Feb 2026",
+    role: "Web Developer & Trainer",
+    org: "Slog Solutions Pvt. Ltd.",
     location: "Dehradun, India",
-    detail:
-      "Work on systems for the 59 Infantry Division Signal Regiment, Panagarh — used by around 59 personnel.",
+    credentials: [
+      {
+        label: "Experience Cum Relieving Letter",
+        href: "https://drive.google.com/file/d/1a882NFu3DvN7to4HMu4EjiirbSbsFpBC/view?usp=sharing",
+      },
+      {
+        label: "Army Regt. Certificate of Appreciation (Oct 2025)",
+        href: "https://drive.google.com/file/d/1Kg2F4ZA9d8N2MP09-OyePAeZ4P05-rUd/view?usp=drivesdk",
+      },
+    ],
+    highlights: [
+      "Built a full-stack military canteen slot booking platform (React.js, Node.js, Express.js, PostgreSQL) with secure authentication, QR-code verification, and role-based access control.",
+      "Implemented REST APIs for booking workflows, user management, and approvals; gathered requirements, tested, and supported deployment.",
+      "Conducted a 1-month Web Development & AI course for personnel of the 59 Infantry Division Signal Regiment (Certificate of Appreciation, Capt. Sandeep Rawat, OC IT, 01 Oct 2025) alongside university Full Stack & AI workshops.",
+    ],
+    tags: ["React.js", "Node.js", "Express.js", "PostgreSQL", "RBAC", "QR Auth", "Technical Training"],
   },
 ];
 
@@ -367,6 +437,8 @@ export const certifications = {
       title: "Claude Certified Developer – Foundations",
       issuer: "Anthropic",
       detail: "Foundations credential for building with Claude.",
+      /** `/URI` annotation extracted verbatim from the resume PDF. */
+      href: "https://www.credly.com/badges/05c78f2f-b946-4983-8798-62a8f662d24e/public_url",
     },
     {
       title: "12 Google Cloud badges",
@@ -433,6 +505,14 @@ export const community = {
       year: "2024",
       result: "Top 11",
       detail: "Finished in the top 11 at the Noida NASA Space Apps hackathon.",
+    },
+    {
+      event: "Web Development & AI training",
+      place: "59 Infantry Division Signal Regiment",
+      year: "2025",
+      result: "Certificate of Appreciation",
+      detail:
+        "Conducted a 1-month Web Development & AI course for personnel of the 59 Infantry Division Signal Regiment (Oct 2025).",
     },
     {
       event: "Open source",
