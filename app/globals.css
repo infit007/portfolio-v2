@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Obsidian & Amber ─────────────────────────────────────────── */
+  --color-cream: #f4f1ea; /* page background — warm editorial stone */
+  --color-ink: #0c0c0e; /* deep obsidian — dark surfaces, text, buttons */
+  --color-accent: #d97706; /* primary amber */
+  --color-accent-hi: #f59e0b; /* amber highlight on dark surfaces */
+  --color-accent-strong: #b45309; /* amber hover */
+  --color-surface: #efece4; /* soft surface — résumé box, tags */
+  --color-bento: #faf8f4; /* hero bento sidebar card */
+  --color-line: #e5e0d5; /* hairline border on the bento card & dividers */
+  --color-card-line: #e7e2d8; /* hairline border on white cards */
+  --color-accent-text: #c25e0a; /* amber text on light surfaces */
+  --color-bone: #f5efe6; /* warm bone — hero display type & hero button */
+  --color-muted: #57534e; /* muted body text */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-barlow), "Barlow Condensed", ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #f59e0b;
+    color: #0c0c0e;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Hero left card: deep obsidian falling into warm amber-brown */
+  .hero-gradient {
+    background: linear-gradient(145deg, #09090b 0%, #141418 62%, #241a0f 100%);
+  }
+
+  /* Ambient amber glow sitting behind the LEFT side of the portrait,
+     echoing the golden rim light on the hair and leather jacket. */
+  .hero-glow {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 68%);
+  }
+
+  /* Faint 24px architectural dot grid over the obsidian card */
+  .hero-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Mono micro-label used across sections */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+}
