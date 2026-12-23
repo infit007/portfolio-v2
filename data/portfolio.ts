@@ -148,26 +148,26 @@ export type Project = {
 
 export const projects: readonly Project[] = [
   {
-    slug: "fleet-signage",
-    title: "FleetSignage",
+    slug: "margboard-display-signage-cms",
+    title: "MargBoard Display Signage CMS",
     summary:
-      "An offline-first fleet web app: live Mapbox GPS tracking, REST + Socket.io dispatch, and a PWA that keeps working when the network doesn't.",
+      "Built a digital signage dashboard where companies manage separate screen fleets and push live ad updates via Socket.IO, paired with a Mapbox and Service Worker display web app that caches route data offline and flips return trips automatically.",
     role: "Full-stack engineering",
-    scope: "Web app + PWA",
-    focus: "Realtime fleet tracking",
-    tags: ["React.js", "Node.js", "PostgreSQL", "Socket.io", "Supabase", "Mapbox"],
+    scope: "CMS dashboard + display web app",
+    focus: "Digital signage + fleet display",
+    tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Socket.io", "Supabase", "Mapbox"],
     challenge:
-      "Fleet teams need one live view — where every vehicle is, what state it's in, who's assigned — but field connectivity drops without warning, and a map that freezes when the signal does is worse than no map at all.",
+      "Fleet signage operators need one live dashboard to manage separate screen fleets and push ad updates in real time, while vehicle display screens face intermittent connectivity and must keep route signage accurate across outbound and return trips.",
     approach:
-      "I built a React front end over a Node.js API with PostgreSQL as the source of truth. Socket.io pushes location and status changes to every connected dispatcher, Mapbox renders the live GPS feed, and Supabase backs the managed data layer. The whole client ships as an offline-first PWA, so reads and queued writes survive dead zones and sync when the connection returns.",
+      "Built a digital signage dashboard where companies manage separate screen fleets and push live ad updates via Socket.IO over a React, TypeScript, Node.js, PostgreSQL, and Supabase backend. Created a display web app with Mapbox and Service Workers that caches route data offline and flips return trips automatically.",
     outcome:
-      "Dispatchers get a single shared map that updates as the fleet moves, and the app degrades gracefully instead of failing — the PWA stays usable through network drops rather than blanking out.",
-    link: "https://github.com/infit007/transport-display",
+      "Companies manage their screen fleets and push live ad updates from the CMS dashboard, while the display web app stays usable offline via cached route data and handles return-trip transitions automatically.",
+    link: "https://github.com/infit007/margboard-digital-signage-cms",
     linkLabel: "View on GitHub",
     links: [
-      { label: "Code", href: "https://github.com/infit007/transport-display" },
-      { label: "Dashboard", href: "https://transport-display.vercel.app/" },
-      { label: "TV Display", href: "https://transport-display-q1oq.vercel.app/" },
+      { label: "Code", href: "https://github.com/infit007/margboard-digital-signage-cms" },
+      { label: "CMS", href: "https://margboard-cms.vercel.app/" },
+      { label: "Display", href: "https://margboard-signage.vercel.app/" },
     ],
   },
   {
@@ -185,6 +185,8 @@ export const projects: readonly Project[] = [
       "I built it with React on the front end and an Express API over PostgreSQL through Prisma. Bookings are created against time slots and confirmed with a QR code that staff scan at the counter. Role-based access control gives users, canteen staff and administrators each their own permissions, and approval flows carry the requests that need a human sign-off.",
     outcome:
       "A slot means something: every reservation carries a scannable QR code, access is enforced by role instead of by convention, and requests that need approval move through a defined path rather than an inbox.",
+    link: "https://github.com/infit007/slot-booking",
+    linkLabel: "View on GitHub",
     links: [
       { label: "Code", href: "https://github.com/infit007/slot-booking" },
       { label: "Live", href: "https://slot-booking-lime.vercel.app/" },
@@ -223,7 +225,7 @@ export type OssProject = {
   websiteHref?: string;
 };
 
-/** Primary GitHub profile link (section header + FleetSignage). */
+/** Primary GitHub profile link (Open Source section header). */
 export const githubProfile = "https://github.com/infit007";
 
 export const openSource: readonly OssProject[] = [

@@ -17,14 +17,12 @@ dates or URLs; PR statuses must match GitHub exactly (open ≠ merged); no Redis
 
 ## Current Status & Tech Stack
 
-**Status: SESSION 8 (INTERACTIVE POLISH + PDF LINKS + QA BUG FIXES) COMPLETE & VERIFIED.** Wired all
-14 verified `/URI` links from `public/Jayesh Suntha.pdf`; added Lenis smooth scroll + top progress bar +
-floating desktop section indicator (`SmoothScroll.tsx`), sticky Hero Curtain (`HeroCurtain.tsx`), context-aware
-`CustomCursor.tsx`, `SectionHeading.tsx` title scroll drift, `TimelineSpine.tsx` scroll-drawn experience
-track, and `usePrefersReducedMotion.ts`; fixed all 4 Playwright QA issues (sticky curtain + scrollback pill
-visibility, 0px horizontal overflow 360–1920px, `"VIEW ↗"` cursor pill over stretched `<Link data-card-link>`
-while keeping nested external links in amber-ring mode, and zero reduced-motion inline transform leaks).
-`tsc` / `lint` / `next build` all clean (0 errors/0 warnings).
+**Status: SESSION 9 (MARGBOARD REBRAND + VERIFIED PROJECT LINKS) COMPLETE & VERIFIED.** Rebranded
+Project 01 to **MargBoard Display Signage CMS** (`/works/margboard-display-signage-cms`) with verified
+GitHub (`github.com/infit007/margboard-digital-signage-cms`), CMS (`margboard-cms.vercel.app/`), and
+Display (`margboard-signage.vercel.app/`) links; kept **Military Canteen Slot Booking** Code + Live links
+wired and clickable above the stretched card link (`relative z-10` vs `after:z-0`) and prominently
+above the fold on `/works/[slug]`; `tsc` / `lint` / `next build` all clean (0 errors/0 warnings).
 
 - Next.js **16.5.1** (App Router, `cacheComponents: true`, `partialPrefetching: true`), React 19.3
 - TypeScript 5, ESLint 10 + `eslint-config-next`
@@ -110,13 +108,15 @@ data exports (`positioning`, `services`, `processSteps`, `faqs`, `techStack`, `s
 
 ## Verified content map (all in `data/portfolio.ts`)
 
-- **Projects (2):** FleetSignage (React.js/Node.js/PostgreSQL/Socket.io/Supabase/Mapbox, REST + Socket.io,
-  offline-first PWA, Mapbox GPS; `link` = `https://github.com/infit007/transport-display`, `links`:
-  Code `github.com/infit007/transport-display`, Dashboard `transport-display.vercel.app/`, TV Display
-  `transport-display-q1oq.vercel.app/`) · Military Canteen Slot Booking
-  (React/Node/Express/PostgreSQL/Prisma, QR, RBAC, approval flows; `links`: Code
-  `github.com/infit007/slot-booking`, Live `slot-booking-lime.vercel.app/`). Fields: role/scope/focus —
-  **no year, no metric** (removed to prevent fabrication).
+- **Projects (2):** MargBoard Display Signage CMS (React/TypeScript/Node.js/PostgreSQL/Socket.io/Supabase/Mapbox,
+  Socket.IO live ad updates + Mapbox/Service Worker offline route caching & auto return-trip flip; `link` =
+  `https://github.com/infit007/margboard-digital-signage-cms`, `links`: Code
+  `github.com/infit007/margboard-digital-signage-cms`, CMS `margboard-cms.vercel.app/`, Display
+  `margboard-signage.vercel.app/`) · Military Canteen Slot Booking
+  (React/Node/Express/PostgreSQL/Prisma, QR, RBAC, approval flows; `link` =
+  `https://github.com/infit007/slot-booking`, `links`: Code `github.com/infit007/slot-booking`, Live
+  `slot-booking-lime.vercel.app/`). Fields: role/scope/focus — **no year, no metric** (removed to prevent
+  fabrication).
 - **Open Source (3, all verified 2026-12-11 against the owner's GitHub screenshots):**
   1. **Cricket Monster · Shared Rate Limiter** — `NEWEST`, status **`PR #75 Open`** (never merged).
      PR `https://github.com/TeamShiksha/cricket-monster/pull/75` (`feat(api): add shared fixed-window
@@ -137,7 +137,7 @@ data exports (`positioning`, `services`, `processSteps`, `faqs`, `techStack`, `s
      · repo `https://github.com/TeamShiksha/openlogo`. Dynamic `extension` field in the search response,
      PNG/SVG format badges in result cards, tests +59 −12 across 5 files.
   Every card renders **View PR · View Issue · Repository** buttons; the section header carries the primary
-  profile link `https://github.com/infit007` (also FleetSignage's `link`). Hero bento OSS card mirrors
+  profile link `https://github.com/infit007`. Hero bento OSS card mirrors
   all 3 items (`PR #75 · Open` + note, `PR #1111 · Open`, `PR #1096 · Merged`).
 - **Experience (2, fully verified 2026-12-11 from resume + signed letters):**
   1. **LTM (LTIMindtree)** — `Software Engineer`, Feb 2026 — Nov 2026, Bengaluru. Credential:
@@ -211,6 +211,21 @@ data exports (`positioning`, `services`, `processSteps`, `faqs`, `techStack`, `s
   desktop `1440×900` (sticky curtain, recede, section pill, timeline spine 0→0.97, cursor card/link states,
   0 console errors), mobile `390×844` & `360×800` across `/` + both `/works/*` (0px overflow, no cursor,
   pill hidden), and `reducedMotion: "reduce"` (0 inline `h2` styles/transforms, no Lenis/cursor, static spine).
+- **2026-12-23 23:05 — Session 9 (MargBoard rebrand + verified project links):**
+  Rebranded Project 01 in `data/portfolio.ts` from FleetSignage to **MargBoard Display Signage CMS**
+  (`slug: "margboard-display-signage-cms"`, stack `React / TypeScript / Node.js / PostgreSQL / Socket.io /
+  Supabase / Mapbox`, exact verified resume copy, links: `Code` `github.com/infit007/margboard-digital-signage-cms`,
+  `CMS` `margboard-cms.vercel.app/`, `Display` `margboard-signage.vercel.app/`). Added bottom GitHub `link`
+  to Project 02 (`github.com/infit007/slot-booking`) alongside `Code` + `Live` (`slot-booking-lime.vercel.app/`).
+  Added explicit `after:z-0` to `SelectedWork`'s stretched `<Link data-card-link>` and moved
+  `group-hover:-translate-y-0.5` onto an inner `<span>` inside `<Link>` (preventing `<h3>` hover
+  `transform` from becoming the containing block and collapsing `::after` on hover), styled `project.links`
+  (`Code`, `CMS`, `Display`, `Live`) as prominent `rounded-xl` Obsidian/white action buttons in `relative z-10`
+  (matching `OpenSource.tsx`) so they stand out cleanly from the tech tags while the rest of the card
+  remains clickable, and moved `project.links` above the fold in `app/works/[slug]/page.tsx`.
+  Verified: `npx tsc --noEmit` ✅ · `npm run lint` ✅ · `npm run build` ✅ (`/works/margboard-display-signage-cms`
+  + `/works/military-canteen-slot-booking` static); Playwright clickability + link verification + desktop/mobile
+  screenshots on `#work` and case-study pages ✅; zero stale references in source files.
 
 ## Pending Tasks / Next Steps
 
@@ -233,3 +248,4 @@ data exports (`positioning`, `services`, `processSteps`, `faqs`, `techStack`, `s
 - **2026-12-11 — Session 6 (open-source verification):** Synced all OSS content to the owner's GitHub screenshots — 3 contributions with exact statuses (`PR #75 Open`, `PR #1111 Open`, `PR #1096 Merged`), verified repo/PR/issue URLs, PR titles + diff/check stats, and per-feature descriptions of what each protects/delivers. Hero bento OSS card now lists all 3 (`PR #75 · Open` with `Magic links, uploads & likes` note, `PR #1111 · Open`, `PR #1096 · Merged`) without widening the 380/400px sidebar. `#opensource` section: responsive 3-card grid, `NEWEST` + exact status chips, **View PR / View Issue / Repository** on every card, primary `github.com/infit007` profile link in the section header (`SectionHeading.action`). Community entry updated to 3 PRs. Verified `npx tsc --noEmit` ✅ · `npm run lint` ✅ · `npm run build` ✅ (0 errors/0 warnings); geometry probe (sidebar 400px @xl, no horizontal overflow 360–1920, hero grid 907px @1440×900 / 1048px @1920×1080); screenshots of hero and `#opensource` at 1440 and 390.
 - **2026-12-11 — Session 7 (experience + motion + mobile polish):** See Completed Milestones entry above. Highlights: (a) `#experience` went from "employer/dates/city only" to fully verified rich cards (owner supplied roles, bullets, tags and credential badges from resume + signed letters — superseding the Session 5 no-job-titles decision); (b) `#community` gained the verified 59th-regiment training card and the "~59 personnel" wording was eliminated; (c) motion pass — portrait idle float, desktop-only scroll-linked hero exit (`useSyncExternalStore` desktop gate, respecting the `set-state-in-effect` lint rule), `Reveal` y32/amount 0.12/0.6s; (d) mobile/glow fixes — 680×680 3-stop glow (box artifact gone), bottom scrim, `min-h-[560px] sm:min-h-[620px]`, `pt-10` name placement behind the curls, single-line 360–430px bento nav (V2.0 hidden <390px), one-line role line, `overflow-x: clip`; (e) owner dropped in `public/Jayesh Suntha.pdf` → resume pending task resolved, README/skills references updated; (f) credential pills in `#experience` are now `<a href="#certifications">` links with amber hover (owner choice — in-page target, no external URLs invented). Verified `npx tsc --noEmit` ✅ · `npm run lint` ✅ · `npm run build` ✅ (0 errors/0 warnings); probe7 (geometry, nav rows, float, scroll exit, reduced motion) + screenshots at 1440/390 + case-study smoke test.
 - **2026-12-12 — Session 8 (interactive polish + 14 PDF links + QA bug fixes):** Wired all verified `/URI` annotations from `public/Jayesh Suntha.pdf`; added Lenis smooth scroll (`SmoothScroll.tsx`), sticky Hero Curtain (`HeroCurtain.tsx`), context-aware `CustomCursor.tsx`, `SectionHeading.tsx` title drift, `TimelineSpine.tsx`, and `usePrefersReducedMotion.ts`; fixed all 4 Playwright QA issues (`SectionIndicator` `rootMargin: "0px 0px -50% 0px"` + `initial` + `hidden xl:flex`, 0px horizontal overflow 360–1920px, `data-card-link` on `SelectedWork` + `pointermove`/`mousemove` priority in `CustomCursor`, and static DOM / guarded `style` under `prefers-reduced-motion: reduce`). Verified clean with `tsc`, `lint`, `next build`, and full Playwright QA across desktop, mobile (`360`/`390`), and reduced motion with 0 console errors.
+- **2026-12-23 — Session 9 (MargBoard rebrand + project links):** Rebranded Project 01 to **MargBoard Display Signage CMS** (`/works/margboard-display-signage-cms`) with exact resume copy, updated TypeScript/React/Node.js/PostgreSQL/Socket.io/Supabase/Mapbox stack, and verified Code/CMS/Display URLs; kept Military Canteen Slot Booking Code/Live links wired (`target="_blank" rel="noreferrer noopener"`) and added GitHub `link`; reinforced `after:z-0` on `SelectedWork`'s stretched link vs `relative z-10` action buttons, moved `group-hover:-translate-y-0.5` inside `<Link>`, styled `project.links` as prominent `rounded-xl` Obsidian/white buttons matching `OpenSource.tsx`, and placed `project.links` prominently above the fold in `app/works/[slug]/page.tsx`. Verified with `tsc`, `lint`, `next build`, grep sweep, and Playwright click/navigation + desktop/mobile screenshot checks.
