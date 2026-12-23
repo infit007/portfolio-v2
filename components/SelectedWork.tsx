@@ -40,13 +40,15 @@ export default function SelectedWork() {
                   <span className="label-mono text-accent">{pad(index + 1)}</span>
                 </span>
 
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight transition-transform duration-200 group-hover:-translate-y-0.5 sm:text-3xl">
+                <h3 className="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">
                   <Link
                     href={`/works/${project.slug}`}
                     data-card-link
-                    className="after:absolute after:inset-0 after:content-['']"
+                    className="after:absolute after:inset-0 after:z-0 after:content-['']"
                   >
-                    {project.title}
+                    <span className="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">
+                      {project.title}
+                    </span>
                   </Link>
                 </h3>
 
@@ -67,25 +69,40 @@ export default function SelectedWork() {
                   </span>
                 </span>
 
-                {/* Verified external links from the resume PDF — above the stretched card link */}
+                {/* Verified external links — prominent action buttons above the stretched card link */}
                 {project.links?.length ? (
-                  <span className="relative z-10 mt-5 flex flex-wrap gap-2">
-                    {project.links.map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="group/link inline-flex items-center gap-1.5 rounded-full border border-line bg-cream px-3 py-1.5 font-mono text-[11px] text-muted transition hover:border-[#D97706] hover:text-ink"
-                      >
-                        {item.label}
-                        <ArrowUpRight
-                          className="h-3 w-3 text-accent transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    ))}
-                  </span>
+                  <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2.5">
+                    {project.links.map((item, linkIndex) =>
+                      linkIndex === 0 ? (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="group/link inline-flex items-center gap-2.5 rounded-xl bg-ink py-2 pl-4 pr-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+                        >
+                          {item.label}
+                          <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-ink transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                        </a>
+                      ) : (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="group/link inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:border-[#D97706] hover:bg-cream"
+                        >
+                          {item.label}
+                          <ArrowUpRight
+                            className="h-4 w-4 text-accent transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ),
+                    )}
+                  </div>
                 ) : null}
 
                 <span className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-5 sm:mt-6">
